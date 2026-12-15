@@ -1,0 +1,7 @@
+#measurement{padding:18px 0;border-top:1px solid #ffffff40;color:#e5eff9;font-size:15px;line-height:1.65}
+#measurement summary{cursor:pointer;min-height:44px;justify-content:flex-start;gap:12px}
+#measurement summary:after{content:"+"}
+#measurement[open] summary:after{content:"−"}
+#measurement p{max-width:75ch;margin:10px 0}
+#measurement button{font:inherit;color:white;background:transparent;min-height:44px;padding:8px 16px;border:1px solid #ffca69;border-radius:5px;margin:4px 8px 4px 0;cursor:pointer}
+#measurement button:focus-visible,#measurement button:hover{color:#071f40;background:#ffca69}
