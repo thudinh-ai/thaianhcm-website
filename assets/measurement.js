@@ -2,7 +2,7 @@
   const key = 'thaian.measurement.v1';
   const panel = document.querySelector('#measurement');
   const message = panel.querySelector('[role=status]');
-  const pages = ['/', '/index.html', '/thanh-lap.html', '/thay-doi.html', '/tu-van-dau-tu.html', '/von-nuoc-ngoai.html', '/dieu-chinh.html'];
+  const pages = ['/', '/index.html', '/thanh-lap.html', '/thay-doi.html', '/tu-van-dau-tu.html', '/von-nuoc-ngoai.html', '/dieu-chinh.html', '/chinh-sach-bao-mat.html', '/dieu-khoan-su-dung.html'];
   const path = location.pathname === '/index.html' ? '/' : location.pathname;
   let enabled = false, sent = false;
   const id = 'G-QV5BRPTD34';
@@ -45,7 +45,7 @@
           document.cookie = name + '=; Max-Age=0; Path=/' + domain;
       }
     }
-    message.textContent = enabled ? 'Bạn đã đồng ý đo lường.' : 'Đo lường đang tắt.';
+    message.textContent = enabled ? 'Quý khách đã đồng ý đo lường.' : 'Đo lường đang tắt.';
     if (enabled && !sent) { signal('page_view'); sent = true; }
   }
   try { set(localStorage.getItem(key)); } catch { set('no'); }

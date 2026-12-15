@@ -27,3 +27,9 @@ document.addEventListener('keydown', event => {
     menu.querySelector('summary').focus();
   }
 });
+
+document.querySelectorAll('.open-choice').forEach(link=>link.addEventListener('click',()=>{
+  const box=document.getElementById('measurement');
+  box.open=true;
+  box.querySelector('summary').focus();
+}));
