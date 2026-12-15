@@ -3,7 +3,8 @@
   const panel = document.querySelector('#measurement');
   const message = panel.querySelector('[role=status]');
   const pages = ['/', '/index.html', '/thanh-lap.html', '/thay-doi.html', '/tu-van-dau-tu.html', '/von-nuoc-ngoai.html', '/dieu-chinh.html', '/chinh-sach-bao-mat.html', '/dieu-khoan-su-dung.html'];
-  const path = location.pathname === '/index.html' ? '/' : location.pathname;
+  pages.push('/kien-thuc.html', '/chuan-bi-thanh-lap-cong-ty.html', '/thay-doi-giay-chung-nhan-dang-ky-doanh-nghiep.html');
+  const path = location.pathname === '/index.html' ? '/' : pages.includes(location.pathname + '.html') ? location.pathname + '.html' : location.pathname;
   let enabled = false, sent = false;
   const id = 'G-QV5BRPTD34';
   const disabled = 'ga-disable-' + id;
