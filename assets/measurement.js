@@ -19,14 +19,13 @@
       tag('js', new Date());
       let source = '';
       try { source = new URL(document.referrer).origin; } catch {}
-      tag('config', id, {send_page_view:false, page_location:location.origin + path,
+      tag('config', id, {send_page_view:true, page_location:location.origin + path,
         page_referrer:source, allow_google_signals:false, allow_ad_personalization_signals:false});
       const script = document.createElement('script');
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
       document.head.appendChild(script);
     }
-    if (detail.name === 'page_view') tag('event','page_view',{send_to:id});
     if (detail.name === 'contact_click' && ['phone','zalo','email'].includes(detail.channel))
       tag('event','contact_click',{send_to:id,method:detail.channel});
   }
