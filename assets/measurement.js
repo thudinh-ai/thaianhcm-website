@@ -3,7 +3,7 @@
   const panel = document.querySelector('#measurement');
   const message = panel.querySelector('[role=status]');
   const pages = ['/', '/index.html', '/thanh-lap.html', '/thay-doi.html', '/tu-van-dau-tu.html', '/von-nuoc-ngoai.html', '/dieu-chinh.html', '/chinh-sach-bao-mat.html', '/dieu-khoan-su-dung.html'];
-  pages.push('/kien-thuc.html', '/thanh-lap-cong-ty-von-nuoc-ngoai-can-chuan-bi-gi.html', '/chuan-bi-thanh-lap-cong-ty.html', '/thay-doi-giay-chung-nhan-dang-ky-doanh-nghiep.html');
+  pages.push('/kien-thuc.html', '/thanh-lap-cong-ty-von-nuoc-ngoai-can-chuan-bi-gi.html', '/chuan-bi-thanh-lap-cong-ty.html', '/thay-doi-giay-chung-nhan-dang-ky-doanh-nghiep.html', '/dau-tu-vao-viet-nam.html', '/investing-in-vietnam.html');
   const path = location.pathname === '/index.html' ? '/' : pages.includes(location.pathname + '.html') ? location.pathname + '.html' : location.pathname;
   let enabled = false, sent = false;
   const id = 'G-QV5BRPTD34';
