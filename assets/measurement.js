@@ -5,6 +5,34 @@
   const pages = ['/', '/index.html', '/thanh-lap.html', '/thay-doi.html', '/tu-van-dau-tu.html', '/von-nuoc-ngoai.html', '/dieu-chinh.html', '/chinh-sach-bao-mat.html', '/dieu-khoan-su-dung.html'];
   pages.push('/kien-thuc.html', '/thanh-lap-cong-ty-von-nuoc-ngoai-can-chuan-bi-gi.html', '/chuan-bi-thanh-lap-cong-ty.html', '/thay-doi-giay-chung-nhan-dang-ky-doanh-nghiep.html', '/dau-tu-vao-viet-nam.html', '/investing-in-vietnam.html');
   const path = location.pathname === '/index.html' ? '/' : pages.includes(location.pathname + '.html') ? location.pathname + '.html' : location.pathname;
+  const en = document.documentElement.lang === 'en';
+  const notice = document.createElement('section');
+  notice.className = 'analytics-choice';
+  notice.hidden = true;
+  notice.setAttribute('aria-label', en ? 'Analytics preferences' : 'Lựa chọn đo lường');
+  const copy = document.createElement('p');
+  copy.textContent = en
+    ? 'May Thái An use Google Analytics cookies to count page views and clicks on contact links? '
+    : 'Quý khách có đồng ý cho Thái An dùng cookie của Google Analytics để thống kê lượt xem trang và lượt bấm liên hệ không? ';
+  const policy = document.createElement('a');
+  policy.href = '/chinh-sach-bao-mat.html';
+  policy.textContent = en ? 'Privacy policy (Vietnamese)' : 'Chính sách bảo mật';
+  copy.append(policy);
+  const actions = document.createElement('div');
+  for (const value of ['no', 'yes']) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = value;
+    button.textContent = value === 'yes' ? (en ? 'Accept' : 'Đồng ý') : (en ? 'Decline' : 'Từ chối');
+    actions.append(button);
+  }
+  notice.append(copy, actions);
+  document.body.append(notice);
+  function reserveSpace() {
+    document.documentElement.style.setProperty('--choice-height', notice.offsetHeight + 'px');
+  }
+  if (window.ResizeObserver) new ResizeObserver(reserveSpace).observe(notice);
+  else window.addEventListener('resize', reserveSpace);
   let enabled = false, sent = false;
   const id = 'G-QV5BRPTD34';
   const disabled = 'ga-disable-' + id;
@@ -38,6 +66,8 @@
     document.dispatchEvent(new CustomEvent('thaian:measure', { detail }));
   }
   function set(value) {
+    notice.hidden = !pages.includes(path) || value === 'yes' || value === 'no';
+    reserveSpace();
     enabled = value === 'yes';
     window[disabled] = !enabled;
     if (!enabled && configured) {
@@ -49,13 +79,18 @@
     message.textContent = enabled ? 'Quý khách đã đồng ý đo lường.' : 'Đo lường đang tắt.';
     if (enabled && !sent) { signal('page_view'); sent = true; }
   }
-  try { set(localStorage.getItem(key)); } catch { set('no'); }
-  panel.querySelectorAll('button').forEach(button => button.onclick = () => {
+  try { set(localStorage.getItem(key)); } catch { set(null); }
+  document.querySelectorAll('#measurement button, .analytics-choice button').forEach(button => button.onclick = () => {
     set(button.value);
     try { localStorage.setItem(key, button.value); }
     catch { message.textContent += ' Trình duyệt không lưu được lựa chọn cho lần sau.'; }
   });
   window.addEventListener('storage', e => { if (!e.key || e.key === key) set(e.newValue); });
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) {
+      try { set(localStorage.getItem(key)); } catch { set(null); }
+    }
+  });
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a) return;

@@ -26,3 +26,25 @@
 .policy .privacy-info{border-left:3px solid #cc963b;background:#f0f5fa;margin:20px 0 0;padding:0 16px}
 .policy .privacy-info summary{font-size:16px;line-height:1.45;padding:13px 0}
 .policy .privacy-info p{font-size:16px;margin:0;padding:0 0 14px}
+
+html{scroll-padding-bottom:var(--choice-height,0px)}
+body{padding-bottom:var(--choice-height,0px)}
+.analytics-choice[hidden]{display:none}
+.analytics-choice{
+  position:fixed;inset:auto 0 0;z-index:2;display:flex;align-items:center;justify-content:center;
+  gap:28px;padding:14px 5% calc(14px + env(safe-area-inset-bottom));background:#071f40;color:white;
+  border-top:2px solid #e8b555;box-shadow:0 -5px 24px #071f4021;max-height:48dvh;overflow:auto
+}
+.analytics-choice p{margin:0;max-width:760px;font-size:15px;line-height:1.55}
+.analytics-choice a{color:#ffda91;text-decoration:underline;text-underline-offset:3px;display:inline-block}
+.analytics-choice div{display:flex;gap:10px;flex:none}
+.analytics-choice button{font:600 15px/1.35 Manrope,"Segoe UI",sans-serif;color:#fff;background:transparent;
+  border:1px solid #ffcc76;border-radius:6px;padding:8px 16px;min-width:105px;min-height:44px;cursor:pointer}
+.analytics-choice button:hover,.analytics-choice button:focus-visible{background:#ffda91;color:#071f40}
+.analytics-choice :focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:760px){
+  .analytics-choice{display:block;padding:12px 5% calc(12px + env(safe-area-inset-bottom))}
+  .analytics-choice p{font-size:14px;line-height:1.45;margin-bottom:10px}
+  .analytics-choice button{flex:1;min-width:0}
+}
+@media print{.analytics-choice{display:none}body{padding-bottom:0}}
