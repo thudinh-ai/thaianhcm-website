@@ -1,1 +1,13 @@
 .switch-lang{font-weight:750;font-size:14px;color:#092a4c;display:grid;place-items:center;min-width:42px;height:44px;text-decoration:underline;text-decoration-color:#b78530;text-underline-offset:5px}.switch-lang:hover{background:#f4f6f9;border-radius:6px}.bar>nav{gap:clamp(12px,1.4vw,26px)}html[lang=en] .cover h1{font-size:clamp(26px,3.22vw,49px);line-height:1.2}html[lang=en] .guide h1,html[lang=en] .detail h1{overflow-wrap:anywhere}html[lang=en] .actions{flex-wrap:wrap}@media(max-width:1120px){.bar>nav{display:none}.bar .menu{display:block;border:none}.call{margin-left:auto}.menu summary{padding:10px}.menu summary:after{display:none}.menu nav{position:absolute;right:0;top:95%;background:white;z-index:3;padding:15px 24px;box-shadow:0 10px 26px #00132b35;display:grid;gap:0}.menu a{padding:12px 0}}@media(max-width:760px){html[lang=en] .cover h1{font-size:6.9vw}.bar .menu summary{padding:10px 3px}.bar .switch-lang{min-width:34px}.bar .brand{font-size:14px}}@media(max-width:435px){.bar .call svg{display:none}.bar .brand{font-size:12px}.bar .call{padding:10px 6px;font-size:13px}.bar{gap:3px}.bar .brand img{width:32px}}@media(max-width:355px){.bar .brand{font-size:0;gap:0}.bar .brand img{width:38px}}
+.about > picture{display:contents}.about > picture > source{display:none}
+.about img.portrait{object-position:50% 22%}@media(max-width:760px){.about img.portrait{width:min(100%,320px);height:auto;max-height:none;aspect-ratio:3/4;margin:0 auto}}
+.about .quote{font-style:italic;font-size:1.15em;color:#092a4c}.about .sign{margin:24px 0 20px;line-height:1.5}.about .sign strong{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:24px;font-weight:400;color:#092a4c}
+.about:has(img.portrait){align-items:start}.about img.portrait{position:sticky;top:96px}@media(max-width:760px){.about img.portrait{position:static;order:1}}
+
+#ve-thai-an .about{grid-template-columns:36% 1fr;gap:6%;align-items:start}
+#ve-thai-an .portrait{height:auto;max-height:none;aspect-ratio:3/4}
+.about .sign{display:flex;flex-direction:column;align-items:center;width:fit-content;max-width:100%;text-align:center;font-size:14px;color:#42566b;gap:6px}
+.about .sign img{width:205px;height:auto;max-width:100%;object-fit:contain}
+.about .sign img.hand{width:153px;margin:0 0 5px}
+.about p:has(br):not(.sign){border-left:2px solid #b78530;padding-left:18px;color:#092a4c;font-weight:650}
+@media(max-width:760px){#ve-thai-an .about{gap:28px;align-items:stretch}.about .sign{margin:26px auto}}
