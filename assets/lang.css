@@ -11,3 +11,4 @@
 .about .sign img.hand{width:153px;margin:0 0 5px}
 .about p:has(br):not(.sign){border-left:2px solid #b78530;padding-left:18px;color:#092a4c;font-weight:650}
 @media(max-width:760px){#ve-thai-an .about{gap:28px;align-items:stretch}.about .sign{margin:26px auto}}
+.contact-person{margin:10px 0 0;font-size:15px;color:#d9c08a;letter-spacing:.02em} .contact:has(.contact-person){flex-direction:column;align-items:flex-start;gap:18px}.contact:has(.contact-person) .links{justify-content:flex-start;flex-wrap:wrap}
