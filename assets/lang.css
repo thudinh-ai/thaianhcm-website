@@ -12,3 +12,18 @@
 .about p:has(br):not(.sign){border-left:2px solid #b78530;padding-left:18px;color:#092a4c;font-weight:650}
 @media(max-width:760px){#ve-thai-an .about{gap:28px;align-items:stretch}.about .sign{margin:26px auto}}
 .contact-person{margin:10px 0 0;font-size:15px;color:#d9c08a;letter-spacing:.02em} .contact:has(.contact-person){flex-direction:column;align-items:flex-start;gap:18px}.contact:has(.contact-person) .links{justify-content:flex-start;flex-wrap:wrap}
+
+.contact .ta-links{display:grid;gap:9px;width:min(100%,720px);grid-template-columns:minmax(0,1fr);min-width:0}
+.ta-tel{display:flex;align-items:center;gap:clamp(15px,6vw,46px);flex-wrap:wrap}.ta-tel a+a{font-size:15px}.ta-qr{border-top:1px solid #ffffff30}.ta-chat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ta-chat a{padding:4px 15px;border:1px solid #ffffff40;border-radius:10px;background:#ffffff06;font-size:16px;transition:background .15s}
+.ta-chat a:hover,.ta-chat a:focus-visible,.ta-copy:hover{background:#ffffff17;color:#ffe0a0}
+.ta-mail{display:flex;align-items:center;flex-wrap:wrap;gap:0 5px;min-width:0}
+.ta-mail a{min-width:0;max-width:calc(100% - 49px)}
+.ta-copy{border:0;background:transparent;padding:0;cursor:pointer;width:44px;height:44px;border-radius:8px}
+.ta-copy svg{vertical-align:middle;width:18px}
+.ta-mail span,.ta-qr summary{font-size:14px;color:#ffda94}
+.ta-qr summary{cursor:pointer;display:flex;justify-content:start;gap:10px;width:fit-content;min-height:44px;padding:0;border:0}
+.ta-qr summary:before{content:'+'}.ta-qr[open] summary:before{content:'−'}.ta-qr summary:after{display:none}
+.ta-qr img{display:block;width:min(100%,260px);height:auto;border-radius:12px}
+@media(max-width:620px){.ta-chat{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ta-chat a{font-size:15px;padding:4px 10px;gap:7px}.ta-mail a{font-size:15px}.ta-links .ta-chat svg{width:19px}}
+@media(max-width:365px){.ta-chat a{font-size:13px;padding:3px 6px;gap:5px}.ta-mail a{font-size:14px}}

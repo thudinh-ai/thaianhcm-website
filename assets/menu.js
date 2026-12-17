@@ -33,3 +33,24 @@ document.querySelectorAll('.open-choice').forEach(link=>link.addEventListener('c
   box.open=true;
   box.querySelector('summary').focus();
 }));
+
+document.querySelectorAll('.ta-copy').forEach(button => {
+  const en = document.documentElement.lang === 'en';
+  const email = button.previousElementSibling;
+  const status = button.nextElementSibling;
+  button.hidden = false;
+  button.title = button.getAttribute('aria-label');
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(email.textContent.trim());
+      status.textContent = en ? 'Address copied' : 'Đã sao chép email';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(email);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = en ? 'Copy the selected address' : 'Hãy sao chép địa chỉ đã chọn';
+    }
+  };
+});
