@@ -4,6 +4,7 @@
   const message = panel.querySelector('[role=status]');
   const pages = ['/', '/index.html', '/thanh-lap.html', '/thay-doi.html', '/tu-van-dau-tu.html', '/von-nuoc-ngoai.html', '/dieu-chinh.html', '/chinh-sach-bao-mat.html', '/dieu-khoan-su-dung.html'];
   pages.push('/kien-thuc.html', '/thanh-lap-cong-ty-von-nuoc-ngoai-can-chuan-bi-gi.html', '/chuan-bi-thanh-lap-cong-ty.html', '/thay-doi-giay-chung-nhan-dang-ky-doanh-nghiep.html', '/dau-tu-vao-viet-nam.html', '/investing-in-vietnam.html');
+  pages.push(...["/privacy.html","/starting-a-company-in-vietnam.html","/investing-in-vietnam.html","/investment-project-amendments.html","/terms.html","/home.html","/guides.html","/foreign-investor-checklist.html","/company-formation.html","/enterprise-registration-certificate.html","/business-registration-changes.html","/investment-advisory.html","/foreign-invested-company.html"]);
   const path = location.pathname === '/index.html' ? '/' : pages.includes(location.pathname + '.html') ? location.pathname + '.html' : location.pathname;
   const en = document.documentElement.lang === 'en';
   const notice = document.createElement('section');
@@ -15,8 +16,8 @@
     ? 'May Thái An use Google Analytics cookies to count page views and clicks on contact links? '
     : 'Quý khách có đồng ý cho Thái An dùng cookie của Google Analytics để thống kê lượt xem trang và lượt bấm liên hệ không? ';
   const policy = document.createElement('a');
-  policy.href = '/chinh-sach-bao-mat.html';
-  policy.textContent = en ? 'Privacy policy (Vietnamese)' : 'Chính sách bảo mật';
+  policy.href = en ? '/privacy.html' : '/chinh-sach-bao-mat.html';
+  policy.textContent = en ? 'Privacy policy' : 'Chính sách bảo mật';
   copy.append(policy);
   const actions = document.createElement('div');
   for (const value of ['no', 'yes']) {
@@ -76,14 +77,14 @@
           document.cookie = name + '=; Max-Age=0; Path=/' + domain;
       }
     }
-    message.textContent = enabled ? 'Quý khách đã đồng ý đo lường.' : 'Đo lường đang tắt.';
+    message.textContent = en ? (enabled ? 'Analytics is on.' : 'Analytics is off.') : enabled ? 'Quý khách đã đồng ý đo lường.' : 'Đo lường đang tắt.';
     if (enabled && !sent) { signal('page_view'); sent = true; }
   }
   try { set(localStorage.getItem(key)); } catch { set(null); }
   document.querySelectorAll('#measurement button, .analytics-choice button').forEach(button => button.onclick = () => {
     set(button.value);
     try { localStorage.setItem(key, button.value); }
-    catch { message.textContent += ' Trình duyệt không lưu được lựa chọn cho lần sau.'; }
+    catch { message.textContent += en ? ' Your choice could not be saved.' : ' Trình duyệt không lưu được lựa chọn cho lần sau.'; }
   });
   window.addEventListener('storage', e => { if (!e.key || e.key === key) set(e.newValue); });
   window.addEventListener('pageshow', e => {

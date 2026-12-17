@@ -7,14 +7,14 @@ if (copy) {
     const status = document.querySelector('[role=status]');
     try {
       await navigator.clipboard.writeText(message.textContent);
-      status.textContent = 'Đã sao chép nội dung. Quý khách có thể dán vào Zalo hoặc email.';
+      status.textContent = document.documentElement.lang === "en" ? "Message copied. Paste it into Zalo or an email." : 'Đã sao chép nội dung. Quý khách có thể dán vào Zalo hoặc email.';
     } catch {
       const range = document.createRange();
       range.selectNodeContents(message);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = 'Hãy chọn Sao chép hoặc nhấn Ctrl+C để lưu đoạn đã chọn.';
+      status.textContent = document.documentElement.lang === "en" ? "Select the message and copy it manually." : 'Hãy chọn Sao chép hoặc nhấn Ctrl+C để lưu đoạn đã chọn.';
     }
   };
 }
