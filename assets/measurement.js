@@ -13,8 +13,8 @@
   notice.setAttribute('aria-label', en ? 'Analytics preferences' : 'Lựa chọn đo lường');
   const copy = document.createElement('p');
   copy.textContent = en
-    ? 'May Thái An use Google Analytics cookies to count page views and clicks on contact links? '
-    : 'Quý khách có đồng ý cho Thái An dùng cookie của Google Analytics để thống kê lượt xem trang và lượt bấm liên hệ không? ';
+    ? 'Allow Google Analytics cookies to count page views and contact clicks? '
+    : 'Cho phép dùng cookie Google Analytics để đếm lượt xem trang và lượt bấm liên hệ? ';
   const policy = document.createElement('a');
   policy.href = en ? '/privacy.html' : '/chinh-sach-bao-mat.html';
   policy.textContent = en ? 'Privacy policy' : 'Chính sách bảo mật';

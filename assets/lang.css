@@ -29,3 +29,31 @@
 @media(max-width:365px){.ta-chat a{font-size:13px;padding:3px 6px;gap:5px}.ta-mail a{font-size:14px}}
 
 .ta-chat .pending{display:flex;align-items:center;gap:8px;min-height:46px;border:1px dashed #ffffff55;border-radius:10px;padding:4px 12px;grid-column:1/-1;font-weight:600}.ta-chat .pending small{color:#ffda94;font-weight:400;font-size:14px}
+/* 18/12/2026: QR không dùng style trong thẻ (CSP chặn) */
+.qr-wa{width:min(100%,330px);aspect-ratio:590/576;overflow:hidden;border-radius:12px}
+.ta-qr .qr-wa img{width:100%;max-width:none;transform:translateY(-22%);border-radius:0}
+.qr-kakao{width:min(100%,280px);background:#fff;padding:10px;border-radius:12px}
+.qr-kakao>div{overflow:hidden;aspect-ratio:1}
+.ta-qr .qr-kakao img{width:292.96875%;max-width:none;height:auto;transform:translate(-61.2%,-68.1081%);border-radius:0}
+/* Kênh khác gom lại */
+.ta-more{border-top:1px solid #ffffff30}
+.ta-more>summary{cursor:pointer;display:flex;justify-content:start;gap:10px;min-height:44px;font-size:14px;color:#ffda94;line-height:1.45;padding:8px 0}
+.ta-more>summary:before{content:'+'}
+.ta-more[open]>summary:before{content:'−'}
+.ta-more>summary:after{display:none}
+.ta-more>.ta-chat{margin:4px 0 10px}
+/* Lời mời sau phần dịch vụ */
+.ta-nudge{margin:26px 0 0;padding:16px 20px;border-left:3px solid #cb902e;background:#f0f5fa;color:#173554;font-size:17px;line-height:1.6}
+.ta-nudge a{font-weight:700;color:#072546;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+/* Thanh liên hệ cố định trên điện thoại */
+.ta-dock{display:none}
+@media(max-width:760px){
+  .ta-dock{position:fixed;inset:auto 0 0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    padding:8px 4% calc(8px + env(safe-area-inset-bottom));background:#071f40;border-top:2px solid #e8b555}
+  .ta-dock a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:6px;
+    font-weight:700;font-size:15px;color:#fff;border:1px solid #ffffff80;text-decoration:none}
+  .ta-dock a.go{background:#ffca69;color:#071f40;border-color:#ffca69}
+  body:has(.ta-dock){padding-bottom:calc(var(--choice-height,0px) + 66px)}
+  body:has(.analytics-choice:not([hidden])) .ta-dock{display:none}
+}
+@media print{.ta-dock{display:none}}

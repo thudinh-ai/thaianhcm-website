@@ -43,8 +43,8 @@ body{padding-bottom:var(--choice-height,0px)}
 .analytics-choice button:hover,.analytics-choice button:focus-visible{background:#ffda91;color:#071f40}
 .analytics-choice :focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:760px){
-  .analytics-choice{display:block;padding:12px 5% calc(12px + env(safe-area-inset-bottom))}
-  .analytics-choice p{font-size:14px;line-height:1.45;margin-bottom:10px}
-  .analytics-choice button{flex:1;min-width:0}
+  .analytics-choice{display:block;padding:9px 4% calc(9px + env(safe-area-inset-bottom))}
+  .analytics-choice p{font-size:13.5px;line-height:1.4;margin-bottom:7px}
+  .analytics-choice button{flex:1;min-width:0;min-height:40px;padding:6px 12px}
 }
 @media print{.analytics-choice{display:none}body{padding-bottom:0}}
