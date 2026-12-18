@@ -56,7 +56,7 @@
       script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
       document.head.appendChild(script);
     }
-    if (detail.name === 'contact_click' && ['phone','zalo','email'].includes(detail.channel))
+    if (detail.name === 'contact_click' && ['phone','zalo','email','whatsapp','messenger','line'].includes(detail.channel))
       tag('event','contact_click',{send_to:id,method:detail.channel});
   }
   document.addEventListener('thaian:measure',report);
@@ -96,7 +96,8 @@
     const a = e.target.closest('a');
     if (!a) return;
     const channel = a.protocol === 'tel:' ? 'phone' : a.protocol === 'mailto:' ? 'email' :
-      a.origin === 'https://zalo.me' ? 'zalo' : null;
+      a.origin === 'https://zalo.me' ? 'zalo' : a.origin === 'https://wa.me' ? 'whatsapp' :
+      a.origin === 'https://m.me' ? 'messenger' : a.origin === 'https://line.me' ? 'line' : null;
     if (channel) signal('contact_click', channel);
   });
 })();
