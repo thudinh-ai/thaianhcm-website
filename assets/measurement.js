@@ -97,7 +97,7 @@
     if (!a) return;
     const channel = a.protocol === 'tel:' ? 'phone' : a.protocol === 'mailto:' ? 'email' :
       a.origin === 'https://zalo.me' ? 'zalo' : a.origin === 'https://wa.me' ? 'whatsapp' :
-      a.origin === 'https://m.me' ? 'messenger' : a.origin === 'https://line.me' ? 'line' : null;
+      (a.origin === 'https://m.me' || a.origin === 'https://www.facebook.com') ? 'messenger' : a.origin === 'https://line.me' ? 'line' : null;
     if (channel) signal('contact_click', channel);
   });
 })();
