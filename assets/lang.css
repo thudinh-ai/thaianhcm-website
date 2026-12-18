@@ -27,3 +27,5 @@
 .ta-qr img{display:block;width:min(100%,260px);height:auto;border-radius:12px}
 @media(max-width:620px){.ta-chat{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ta-chat a{font-size:15px;padding:4px 10px;gap:7px}.ta-mail a{font-size:15px}.ta-links .ta-chat svg{width:19px}}
 @media(max-width:365px){.ta-chat a{font-size:13px;padding:3px 6px;gap:5px}.ta-mail a{font-size:14px}}
+
+.ta-chat .pending{display:flex;align-items:center;gap:8px;min-height:46px;border:1px dashed #ffffff55;border-radius:10px;padding:4px 12px;grid-column:1/-1;font-weight:600}.ta-chat .pending small{color:#ffda94;font-weight:400;font-size:14px}
