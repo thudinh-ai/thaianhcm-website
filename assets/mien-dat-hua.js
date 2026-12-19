@@ -1,3 +1,4 @@
+const en=document.documentElement.lang==='en';
 const [capA,capB]=document.querySelectorAll('figcaption'),parts=document.querySelectorAll('article section'),bar=document.querySelector('progress'),pic=capB.parentNode;
 let last=-1;
 function paint(){
@@ -6,7 +7,7 @@ const phase=parts[2].getBoundingClientRect().top<=line?2:parts[1].getBoundingCli
 if(last!==phase){
 pic.style.setProperty('--t',[0,43,100][phase]+'%');pic.style.setProperty('--zoom',[1.07,1.035,1][phase]);
 capA.classList.toggle('show',phase===0);capB.classList.toggle('show',phase>0);
-capB.innerHTML=phase===1?'<small>Hàn Quốc　/　Việt Nam</small><span class="doi">Seoul　·　Sài Gòn</span>':'<small>02　/　Việt Nam</small>Sài Gòn';
+capB.innerHTML=phase===1?(en?'<small>Korea　/　Vietnam</small><span class="doi">Seoul　·　Saigon</span>':'<small>Hàn Quốc　/　Việt Nam</small><span class="doi">Seoul　·　Sài Gòn</span>'):(en?'<small>02　/　Vietnam</small>Saigon':'<small>02　/　Việt Nam</small>Sài Gòn');
 last=phase}
 bar.value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
 }

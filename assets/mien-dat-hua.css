@@ -8,3 +8,17 @@ figcaption .doi{font-size:.65em}
 .role{font-size:.74em}
 @media(max-width:800px){figure:nth-child(1) img,figure:nth-child(2) img{object-position:50% 29%}figcaption{font-size:31px}}
 @media(prefers-reduced-motion:reduce){figure:nth-child(2),figure:nth-child(2) img,figcaption{transition:none}}
+aside nav{display:flex;gap:8px}
+aside nav a.lang-pick{background:#ad744a}
+html[lang=en] .site-foot .ways a.go{background:#0e7a41;border-color:#0e7a41}
+.kenh{margin-top:1.4em;font-family:Arial,sans-serif}
+.kenh-loi{font-size:15px;color:#506456;margin:0 0 .8em}
+.kenh-nut{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.kenh-nut a{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 12px;border:1px solid #cfc9b6;border-radius:4px;background:#fff;color:#253e36;font:600 15px/1.2 Arial,sans-serif;text-decoration:none}
+.kenh-nut a:hover{border-color:#ad744a}
+.kenh-nut svg{flex:none}
+.kenh-qr{margin-top:1em}
+article .kenh-qr summary{font:600 14px/1.5 Arial,sans-serif;letter-spacing:0;text-transform:none;padding:8px 0}
+.kenh-qr div{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.kenh-qr p{margin:0;font-size:13px;text-align:center}
+.kenh-qr img{height:auto;object-fit:contain;transform:none;display:block;margin-bottom:6px}
