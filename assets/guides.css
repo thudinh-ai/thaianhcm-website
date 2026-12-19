@@ -40,4 +40,4 @@
 
 .guide .approved01 h2{font-size:clamp(20px,2vw,25px);line-height:1.45;letter-spacing:-.02em;margin:32px 0 16px}.guide .approved01 h2 strong{font-weight:700}
 
-@media(min-width:1001px){.gcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:3%}.gcard{display:flex;flex-direction:column}.gcard b{margin-top:auto;padding-top:10px}}@media(max-width:1000px){.gcols{grid-template-columns:1fr;gap:12px}}
+@media(min-width:1001px){.gcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 3%}.gcard{display:flex;flex-direction:column}.gcard b{margin-top:auto;padding-top:10px}}@media(max-width:1000px){.gcols{grid-template-columns:1fr;gap:12px}}
