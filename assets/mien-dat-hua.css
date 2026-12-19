@@ -1,0 +1,10 @@
+/* Dùng sau chuyen-cai-ten.css: cảnh Seoul hòa vào sông Sài Gòn */
+figure:nth-child(1) img,figure:nth-child(2) img{object-position:50% 45%}
+figure:nth-child(2){clip-path:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 42%,black 58%,black 100%);mask-image:linear-gradient(to bottom,transparent 0%,transparent 42%,black 58%,black 100%);-webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-position:0 var(--t,0%);mask-position:0 var(--t,0%);transition:mask-position 1.5s cubic-bezier(.22,.65,.2,1),-webkit-mask-position 1.5s cubic-bezier(.22,.65,.2,1)}
+figure:nth-child(2) img{transform:scale(var(--zoom,1.07))}
+figcaption{opacity:0;transition:opacity .65s;text-shadow:0 1px 9px #182b28;padding-right:9%}
+figcaption.show{opacity:1}
+figcaption .doi{font-size:.65em}
+.role{font-size:.74em}
+@media(max-width:800px){figure:nth-child(1) img,figure:nth-child(2) img{object-position:50% 29%}figcaption{font-size:31px}}
+@media(prefers-reduced-motion:reduce){figure:nth-child(2),figure:nth-child(2) img,figcaption{transition:none}}
