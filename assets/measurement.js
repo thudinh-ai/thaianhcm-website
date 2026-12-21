@@ -3,7 +3,7 @@
   const panel = document.querySelector('#measurement');
   const message = panel.querySelector('[role=status]');
   const pages = ['/', '/index.html', '/thanh-lap.html', '/thay-doi.html', '/tu-van-dau-tu.html', '/von-nuoc-ngoai.html', '/dieu-chinh.html', '/chinh-sach-bao-mat.html', '/dieu-khoan-su-dung.html'];
-  pages.push('/kien-thuc.html', '/thanh-lap-cong-ty-von-nuoc-ngoai-can-chuan-bi-gi.html', '/chuan-bi-thanh-lap-cong-ty.html', '/thay-doi-giay-chung-nhan-dang-ky-doanh-nghiep.html', '/dau-tu-vao-viet-nam.html', '/chuyen-cai-ten.html', '/the-story-of-a-name.html', '/mien-dat-hua.html', '/a-promised-land.html', '/investing-in-vietnam.html');
+  pages.push('/tap-chi-thai-an.html', '/thai-an-magazine.html', '/kien-thuc.html', '/thanh-lap-cong-ty-von-nuoc-ngoai-can-chuan-bi-gi.html', '/chuan-bi-thanh-lap-cong-ty.html', '/thay-doi-giay-chung-nhan-dang-ky-doanh-nghiep.html', '/dau-tu-vao-viet-nam.html', '/chuyen-cai-ten.html', '/the-story-of-a-name.html', '/mien-dat-hua.html', '/a-promised-land.html', '/investing-in-vietnam.html');
   pages.push(...["/privacy.html","/starting-a-company-in-vietnam.html","/investing-in-vietnam.html","/investment-project-amendments.html","/terms.html","/home.html","/guides.html","/foreign-investor-checklist.html","/company-formation.html","/enterprise-registration-certificate.html","/business-registration-changes.html","/investment-advisory.html","/foreign-invested-company.html"]);
   const path = location.pathname === '/index.html' ? '/' : pages.includes(location.pathname + '.html') ? location.pathname + '.html' : location.pathname;
   const en = document.documentElement.lang === 'en';

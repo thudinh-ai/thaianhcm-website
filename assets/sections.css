@@ -1,0 +1,21 @@
+.bar nav a[aria-current]{color:#825516;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#bf8b37}
+.bar nav a{white-space:nowrap}
+.bar .menu nav{max-height:72vh;overflow:auto}
+@media(min-width:1121px) and (max-width:1360px){
+ .bar>nav{font-size:14px;gap:14px}
+ .bar{gap:12px}
+}
+.journal{background:#faf8f3;color:#0a2443;padding:clamp(36px,5vw,78px) 0 clamp(52px,7vw,110px)}
+.journal .eyebrow{color:#85561b}
+.journal h1,.story-link h2{font-family:"Times New Roman",serif;letter-spacing:-.035em;font-weight:normal;color:#0a2443;line-height:1.15}
+.journal h1{font-size:clamp(36px,5vw,76px);margin:14px 0 0;padding-bottom:26px;border-bottom:1px solid #c5a574}
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:34px}
+.story-link{display:flex;flex-direction:column;text-decoration:none}
+.story-link img{width:100%;aspect-ratio:1.94;object-fit:cover;display:block}
+.story-link div{display:flex;flex-direction:column;flex:1}
+.story-link h2{font-size:clamp(30px,3vw,50px);margin:22px 0 10px}
+.story-link p{font-size:18px;line-height:1.55;color:#44566a;margin:0 0 18px}
+.story-link strong{font-size:16px;color:#81521b;margin-top:auto}
+.story-link strong span{margin-left:8px}
+.story-link:is(:hover,:focus-visible) h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media(max-width:680px){.stories{grid-template-columns:1fr;gap:38px;margin-top:24px}.story-link h2{margin-top:16px}.story-link p{font-size:16px;margin-bottom:10px}}
