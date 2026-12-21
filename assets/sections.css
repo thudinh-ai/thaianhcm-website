@@ -19,3 +19,5 @@
 .story-link strong span{margin-left:8px}
 .story-link:is(:hover,:focus-visible) h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 @media(max-width:680px){.stories{grid-template-columns:1fr;gap:38px;margin-top:24px}.story-link h2{margin-top:16px}.story-link p{font-size:16px;margin-bottom:10px}}
+#tap-chi{background:#faf8f3;scroll-margin-top:86px}
+#tap-chi .gcard img{width:100%;height:auto;aspect-ratio:1.94;object-fit:cover;display:block;margin-bottom:10px}
