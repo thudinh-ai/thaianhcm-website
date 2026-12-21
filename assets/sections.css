@@ -21,9 +21,6 @@
 @media(max-width:680px){.stories{grid-template-columns:1fr;gap:38px;margin-top:24px}.story-link h2{margin-top:16px}.story-link p{font-size:16px;margin-bottom:10px}}
 #tap-chi{background:#faf8f3;scroll-margin-top:86px}
 #tap-chi .gcard img{width:100%;height:auto;aspect-ratio:1.94;object-fit:cover;display:block;margin-bottom:10px}
-.bar .nav-upcoming{display:grid;gap:4px;text-align:center;line-height:1.25;color:#465b70;font-weight:600;white-space:nowrap;cursor:default}
-.nav-upcoming small{color:#835718;font-size:12px;font-weight:600}
-.bar .menu .nav-upcoming{padding:12px 0;text-align:left}
 .bar>nav{gap:clamp(12px,1.1vw,18px);font-size:15px}
 .bar .brand{white-space:nowrap}
 @media(min-width:1361px){

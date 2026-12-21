@@ -23,5 +23,7 @@ layout: none
   <url><loc>https://thaianhcm.com/terms.html</loc></url>
   <url><loc>https://thaianhcm.com/tap-chi-thai-an.html</loc></url>
   <url><loc>https://thaianhcm.com/thai-an-magazine.html</loc></url>
+  <url><loc>https://thaianhcm.com/chuyen-doi-so-doanh-nghiep.html</loc></url>
+  <url><loc>https://thaianhcm.com/digital-transformation.html</loc></url>
 {% for entry in site.pages %}{% if entry.ta_group %}  <url><loc>https://thaianhcm.com/{{ entry.name | xml_escape }}</loc></url>
 {% endif %}{% endfor %}</urlset>
