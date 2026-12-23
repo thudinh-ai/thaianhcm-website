@@ -1,4 +1,9 @@
 html{scroll-padding-top:96px}
+#dich-vu article{border:0;padding-top:0}
+#dich-vu .grid{margin-top:24px}
+#dich-vu .service-photo{display:block;width:100%;height:auto;margin-bottom:19px}
+#dich-vu{padding-block:26px}
+#dich-vu .ta-nudge{margin-top:18px}
 /* Preserve the original service links, including the mobile group shortcuts. */
 main:has(> #dich-vu:target, > #dich-vu :target) > :not(#dich-vu){display:none}
 main > #dich-vu:is(:target,:has(:target)){min-height:calc(100svh - 96px)}
