@@ -4,6 +4,6 @@
 {% if include.journal %}
 <a class="story-link" href="{{ entry.name | escape }}"><img src="{{ entry.ta_image | escape }}" alt=""><div><h2>{{ entry.ta_heading | escape }}</h2><p>{{ entry.ta_summary | escape }}</p><strong>{{ include.cta }} <span aria-hidden="true">→</span></strong></div></a>
 {% else %}
-<a class="gcard" href="{{ entry.name | escape }}">{% if entry.ta_image %}<img loading="lazy" decoding="async" src="{{ entry.ta_image | escape }}" alt="">{% else %}<span>{{ entry.ta_topic | escape }}</span>{% endif %}<h3>{{ entry.ta_heading | escape }}</h3><p>{{ entry.ta_summary | escape }}</p><b>{{ include.cta }} <span aria-hidden="true">→</span></b></a>
+<a class="gcard" href="{{ entry.name | escape }}">{% if include.thumbnails and entry.ta_thumb %}<img class="guide-thumb" loading="lazy" decoding="async" src="{{ entry.ta_thumb | escape }}" alt="">{% endif %}{% if entry.ta_image %}<img loading="lazy" decoding="async" src="{{ entry.ta_image | escape }}" alt="">{% else %}<span>{{ entry.ta_topic | escape }}</span>{% endif %}<h3>{{ entry.ta_heading | escape }}</h3><p>{{ entry.ta_summary | escape }}</p><b>{{ include.cta }} <span aria-hidden="true">→</span></b></a>
 {% endif %}
 {% endfor %}

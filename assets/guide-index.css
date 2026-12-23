@@ -1,0 +1,20 @@
+.guides section.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#f3f7fb;padding:24px 5% 24px 3%;margin:38px auto 4px}
+.guides section h2{font-size:clamp(24px,2.5vw,32px);line-height:1.25;margin:0}
+.guides section p{max-width:670px;margin:12px 0 20px;font-size:16px;line-height:1.65}
+.guides section p:last-child{margin:0;font-size:14px}
+.guides section strong{border-bottom:1px solid #c78c35;padding-bottom:3px}
+.sheet-preview img{display:block;width:130px;aspect-ratio:1/1.414;box-shadow:0 5px 17px #08213e30}
+.guides .gcard{display:block}
+.guide-thumb{float:right;width:29%;aspect-ratio:1.38;object-fit:cover;margin:3px 0 12px 18px;border-radius:4px}
+.guides .gcard p{clear:both;margin:0 0 16px;padding-top:6px}
+@media(max-width:590px){
+  .guides section.wrap{display:block;padding:18px;margin:24px auto 0;position:relative}
+  .guides section h2{font-size:21px;min-height:104px;margin-right:88px}
+  .sheet-preview{position:absolute;right:16px;top:18px}
+  .sheet-preview img{width:71px}
+  .guides section p,.guides .gcard p{font-size:15px}
+  .guides section p:last-child{font-size:13px}
+  .guides .gcard>span{font-size:12px}
+  .guides .gcard h3{font-size:19px}
+  .guide-thumb{width:28%;aspect-ratio:1;margin-left:12px}
+}
