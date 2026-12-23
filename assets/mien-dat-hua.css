@@ -8,3 +8,9 @@ figcaption .doi{font-size:.65em}
 .role{font-size:.74em}
 @media(max-width:800px){figure:nth-child(1) img,figure:nth-child(2) img{object-position:50% 29%}figcaption{font-size:31px}}
 @media(prefers-reduced-motion:reduce){figure:nth-child(2),figure:nth-child(2) img,figcaption{transition:none}}
+figure.still{clip-path:none;opacity:0;transition:opacity 1s ease;pointer-events:none}
+figure.still.active{opacity:1}
+figure.still img{object-fit:cover;object-position:14% 72%;transform:none}
+figure.still:after{background:linear-gradient(#09252155,transparent 20%)}
+@media(max-width:800px){figure.still img{object-position:49% 72%}}
+@media(prefers-reduced-motion:reduce){figure.still{transition:none}}
