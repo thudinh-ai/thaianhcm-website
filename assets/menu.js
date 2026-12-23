@@ -8,7 +8,15 @@ const sectionNavTargets = [...new Map(sectionNavLinks.map(link => [
   document.querySelector(link.hash)
 ])).entries()];
 
+const pageLinks = [...document.querySelectorAll('.bar nav a[aria-current="page"]')];
+let previousSection;
 const setCurrentSection = hash => {
+  if (hash === previousSection) return;
+  previousSection = hash;
+  pageLinks.forEach(link => {
+    if (hash) link.removeAttribute('aria-current');
+    else link.setAttribute('aria-current','page');
+  });
   sectionNavLinks.forEach(link => {
     if (link.hash === hash) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -17,11 +25,12 @@ const setCurrentSection = hash => {
 
 let sectionNavFrame;
 const updateCurrentSection = () => {
-  const marker = Math.min(window.innerHeight * .3, 220);
+  const marker = Math.max(108, Math.min(window.innerHeight * .3, 220));
   let current = '';
   sectionNavTargets.forEach(([hash, target]) => {
     const box = target.getBoundingClientRect();
-    if (box.top <= marker && box.bottom > marker) current = hash;
+    const atEnd = hash === '#lien-he' && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atEnd || (box.top <= marker && box.bottom > marker)) current = hash;
   });
   setCurrentSection(current);
 };
