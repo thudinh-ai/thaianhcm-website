@@ -1,5 +1,43 @@
 const menu = document.querySelector('.menu');
 const copy = document.querySelector('#copy');
+
+const sectionNavLinks = [...document.querySelectorAll('.bar nav a[href^="#"]')]
+  .filter(link => link.hash && document.querySelector(link.hash));
+const sectionNavTargets = [...new Map(sectionNavLinks.map(link => [
+  link.hash,
+  document.querySelector(link.hash)
+])).entries()];
+
+const setCurrentSection = hash => {
+  sectionNavLinks.forEach(link => {
+    if (link.hash === hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+};
+
+let sectionNavFrame;
+const updateCurrentSection = () => {
+  const marker = Math.min(window.innerHeight * .3, 220);
+  let current = '';
+  sectionNavTargets.forEach(([hash, target]) => {
+    const box = target.getBoundingClientRect();
+    if (box.top <= marker && box.bottom > marker) current = hash;
+  });
+  setCurrentSection(current);
+};
+
+if (sectionNavLinks.length) {
+  sectionNavLinks.forEach(link => link.addEventListener('click', () => {
+    setCurrentSection(link.hash);
+  }));
+  window.addEventListener('scroll', () => {
+    cancelAnimationFrame(sectionNavFrame);
+    sectionNavFrame = requestAnimationFrame(updateCurrentSection);
+  }, {passive: true});
+  window.addEventListener('resize', updateCurrentSection);
+  updateCurrentSection();
+}
+
 if (copy) {
   copy.hidden = false;
   copy.onclick = async () => {
