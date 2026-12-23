@@ -57,3 +57,20 @@ body>header{position:sticky;top:0;background:white;z-index:10;box-shadow:0 1px 0
  .bar .brand img{width:42px;height:auto}
  .bar .call{font-size:15px;padding-inline:10px}
 }
+@media (prefers-reduced-motion:no-preference){
+ @keyframes ta-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ .bar>nav a[aria-current]{position:relative;text-decoration:none}
+ .bar>nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 -5px;height:3px;background:#bf8b37;transform-origin:left;animation:ta-line .24s ease-out}
+ .menu[open] nav{animation:ta-open .18s ease-out}
+ @keyframes ta-open{from{opacity:.55;transform:translateY(-5px)}}
+ .gcard,.actions .outline,.ta-dock a{transition:transform .2s ease-out}
+ .ta-dock a:active,.actions .outline:active{transform:scale(.98)}
+ @media(hover:hover) and (pointer:fine){
+  .gcard:is(:hover,:focus-visible){transform:translateY(-4px)}
+  .actions .outline:hover{transform:translateY(-2px)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .service:after,.actions a{transition:none}
+ .service:hover:after{transform:rotate(-45deg)}
+}
