@@ -44,6 +44,7 @@ if (sectionNavLinks.length) {
     sectionNavFrame = requestAnimationFrame(updateCurrentSection);
   }, {passive: true});
   window.addEventListener('resize', updateCurrentSection);
+  window.addEventListener('hashchange', updateCurrentSection);
   updateCurrentSection();
 }
 

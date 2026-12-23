@@ -1,4 +1,7 @@
 html{scroll-padding-top:96px}
+/* Preserve the original service links, including the mobile group shortcuts. */
+main:has(> #dich-vu:target, > #dich-vu :target) > :not(#dich-vu){display:none}
+main > #dich-vu:is(:target,:has(:target)){min-height:calc(100svh - 96px)}
 body>header{position:sticky;top:0;background:white;z-index:10;box-shadow:0 1px 0 #071f4014}
 .bar nav a[aria-current]{color:#825516;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:#bf8b37}
 @media(max-width:760px){html{scroll-padding-top:78px}}
