@@ -1,0 +1,9 @@
+@media(min-width:1001px) and (max-width:1360px){
+ .intro-invest .investor-photo{top:50%;transform:translateY(-50%);height:auto;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+}
+.intro-invest:after{content:none}
+.investor-photo{display:block;position:absolute;top:0;left:55%;width:calc(50vw - 5%);height:100%;object-fit:cover;object-position:62% 30%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+@media(max-width:1000px){
+ .intro-invest .investor-photo{position:static;width:100%;height:auto;margin:24px auto 0;mask-image:none}
+ .detail .intro-invest :is(h1,p,.area,.actions){max-width:100%}
+}
